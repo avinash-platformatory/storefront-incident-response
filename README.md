@@ -23,7 +23,7 @@ kubectl -n pe-argo get application.argoproj.io platform-checkout
 
 Open **Checkout / incident investigation** in Grafana and select a time range that includes the reported failures. Use **Explore** for Prometheus and Loki. [Common queries and kubectl commands](queries.md)
 
-Review the change history on `main` in the Storefront Gitea repository. Compare what changed under `deploy/` with the live workload, customer responses, and the timing of the failures.
+Review the change history on `main` in the Storefront Gitea repository. The Helm chart lives under `deploy/`. Compare `deploy/values.yaml` and the chart templates with the live workload, customer responses, and the timing of the failures.
 
 ## Mitigate and validate
 

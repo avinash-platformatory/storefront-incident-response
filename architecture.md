@@ -20,7 +20,7 @@ flowchart LR
 
     Gitea["Storefront Git repository · Gitea"]
     Argo -->|Fetches main branch| Gitea
-    Argo -->|Reconciles checkout resources| Checkout
+    Argo -->|Applies the Storefront Helm chart| Checkout
 ```
 
 ## Where the evidence comes from
@@ -46,7 +46,7 @@ flowchart LR
 
 ## Change and recovery checks
 
-The Storefront Git repository runs on a separate Git service, and the access handoff has its browser address. Argo CD reads `deploy/` from `main` and reconciles the managed checkout resources in `pe-shop`. Use the incident’s access handoff for all service URLs.
+The Storefront Git repository runs on a separate Git service, and the access handoff has its browser address. Argo CD renders the Helm chart under `deploy/` from `main` and reconciles the gateway, checkout, Redis, and their Services in `pe-shop`. The chart loads `deploy/values.yaml`. Platform owns the telemetry and supporting components through separate Argo CD applications. Use the incident’s access handoff for all service URLs.
 
 Compare the exact Git revision, the live Kubernetes state, and the checkout response after a change. Argo sync status tells you whether the resources match the revision. The request path tells you whether checkout is serving successfully.
 
