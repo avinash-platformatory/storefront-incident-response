@@ -6,6 +6,8 @@ You’re taking over on-call for Storefront. Start with the incident in your han
 - [Checkout errors after a capacity increase](briefs/02-scale.md)
 - [Checkout failures after a security change](briefs/03-network-policy.md)
 
+See the [Storefront architecture](architecture.md) for the checkout request path, telemetry, and deployment flow.
+
 ## Get connected
 
 Use the kubeconfig and service links supplied with your handoff. Connect to the private network before opening the checkout endpoint, Grafana, and the Storefront Git repository. Keep credentials in the secure channel used to deliver them. The [access sheet](session-details.example.md) lists the information you need.
