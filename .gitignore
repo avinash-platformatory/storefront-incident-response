@@ -1,0 +1,7 @@
+*kubeconfig*
+*git-login*
+session-details.md
+.env
+.env.*
+*.pem
+*.key
