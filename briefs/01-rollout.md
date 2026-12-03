@@ -1,23 +1,20 @@
-# Incident 01 - Checkout failures during releases
+# Checkout failures during releases
 
-You are on call for the Storefront team. The session lasts about 60 minutes. Explain your findings and next steps if you run out of time.
+## On-call handoff
 
-## Situation
+Storefront Support has reported intermittent checkout failures during recent releases. Affected requests return HTTP 503. The Deployment eventually reports success, and checkout appears stable between releases.
 
-The Storefront team reports a spike in checkout failures during routine application releases. Customers sometimes receive **503** responses for a short period, even though the release completes successfully. Between deployments the system appears healthy. This started after a recent deployment configuration change.
+The application team reports no changes to checkout business logic in the affected releases. They’re holding the next release while Platform investigates. Coordinate with the release owner if a controlled redeploy would help confirm your findings.
 
-There are no code changes to the business logic. The team needs a safe fix that will also work for future releases.
+## Service context
 
-## Environment
+Checkout requests pass through the gateway to the checkout service, which uses Redis.
 
-Synthetic traffic flows through the gateway and checkout service to Redis on a disposable k3s cluster. Argo CD reconciles checkout from the local Git repository. Ask the interviewer to start another release when you want to reproduce the failure.
+- Kubernetes namespace `pe-shop` contains the storefront workloads.
+- Grafana dashboard **Checkout / incident investigation** shows request metrics. Use Explore for logs.
+- The Storefront Git repository tracks desired state on `main` under `deploy/`. Argo CD reports the deployed revision in the `platform-checkout` Application in `pe-argo`.
+- Use the checkout and tool URLs in your access handoff.
 
-- Kubernetes namespace `pe-shop`. Use the session kubeconfig supplied by the interviewer.
-- Use the session links for the checkout endpoint, Grafana, and the live Git repository.
-- Argo CD status is available on the `platform-checkout` Application in `pe-argo`.
+## Next incident update
 
-Use kubectl and your browser. Discuss any temporary cluster changes with the interviewer. Commit durable changes in the session Git repository so Argo CD can reconcile them.
-
-## Your task
-
-Investigate the failed requests, identify the most likely cause, and describe the evidence. Implement a safe fix if possible, verify it during a new deployment, and explain how you would roll it out in production. If you cannot finish, explain your current hypothesis and next investigation steps.
+Report when the failures occur, what changed around the affected releases, and the strongest evidence linking the two. Recommend whether to hold or resume deployments. If you make a change, explain how a fresh release will demonstrate recovery and what result would make you roll it back.

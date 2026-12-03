@@ -1,23 +1,20 @@
-# Incident 03 - Checkout failures after security hardening
+# Checkout failures after a security change
 
-You are on call for the Storefront team. The session lasts about 60 minutes. Explain your findings and next steps if you run out of time.
+## On-call handoff
 
-## Situation
+Checkout started returning HTTP 503 shortly after a platform security change restricted service-to-service traffic. The checkout Pods are Ready and Argo CD reports the application as Synced. The application team says there was no accompanying checkout release.
 
-A platform security change was deployed to restrict application-to-application traffic. Soon afterward, checkout started returning **503** responses. Kubernetes shows healthy application Pods, and Argo CD reports that the application is **Synced**. There was no corresponding business application release.
+Platform owns the investigation. Security wants the intended traffic restrictions preserved while Storefront restores checkout.
 
-Security does not want the namespace opened to unrestricted network access. The Storefront team needs checkout recovered and wants the right controls retained.
+## Service context
 
-## Environment
+Checkout requests pass through the gateway to the checkout service, which uses Redis.
 
-Synthetic traffic flows through the gateway and checkout service to Redis on a disposable k3s cluster. Argo CD reconciles checkout from the local Git repository. Continuous synthetic traffic exercises the same path as your requests.
+- Kubernetes namespace `pe-shop` contains the storefront workloads.
+- Grafana dashboard **Checkout / incident investigation** shows request metrics. Use Explore for logs.
+- The Storefront Git repository tracks desired state on `main` under `deploy/`. Argo CD reports the deployed revision in the `platform-checkout` Application in `pe-argo`.
+- Use the checkout and tool URLs in your access handoff.
 
-- Kubernetes namespace `pe-shop`. Use the session kubeconfig supplied by the interviewer.
-- Use the session links for the checkout endpoint, Grafana, and the live Git repository.
-- Argo CD status is available on the `platform-checkout` Application in `pe-argo`.
+## Next incident update
 
-Use kubectl and your browser. Discuss any temporary cluster changes with the interviewer. Commit durable changes in the session Git repository so Argo CD can reconcile them.
-
-## Your task
-
-Find the failing part of the request path and the change responsible. Restore service while preserving reasonable network restrictions. Show how you validated the fix and how the platform team could prevent the same failure in future policy changes.
+Identify the failing part of the request path and show the evidence that connects it to a change. Propose a scoped way to restore checkout. Verify the customer path and demonstrate that the intended traffic restrictions still hold after the change.

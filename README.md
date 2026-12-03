@@ -1,28 +1,30 @@
-# Platform Engineering interview lab
+# Storefront incident response
 
-You are on call for a small storefront. The interviewer will assign one exercise, provide access to a live Kubernetes lab, and share the session's browser links and Git login. You need kubectl and a browser. Plan for about 60 minutes.
+You’re taking over on-call for Storefront. Start with the incident in your handoff, then use kubectl and the browser to investigate and restore checkout.
 
-- [01 · Checkout failures during releases](briefs/01-rollout.md)
-- [02 · Checkout reliability after scale-out](briefs/02-scale.md)
-- [03 · Checkout failures after security hardening](briefs/03-network-policy.md)
+- [Checkout failures during releases](briefs/01-rollout.md)
+- [Checkout errors after a capacity increase](briefs/02-scale.md)
+- [Checkout failures after a security change](briefs/03-network-policy.md)
 
-## Connect
+## Get connected
 
-Save the candidate kubeconfig provided privately by the interviewer. Set its path explicitly and confirm your session context.
+Use the kubeconfig and service links supplied with your handoff. Connect to the private network before opening the checkout endpoint, Grafana, and the Storefront Git repository. Keep credentials in the secure channel used to deliver them. The [access sheet](session-details.example.md) lists the information you need.
 
 ```sh
-export KUBECONFIG=/path/to/candidate.kubeconfig
+export KUBECONFIG=/path/to/storefront.kubeconfig
 kubectl config current-context
 kubectl -n pe-shop get deployments,pods,services,endpointslices
 kubectl -n pe-argo get application.argoproj.io platform-checkout
 ```
 
-Open the checkout, Grafana and Gitea links from your session invitation. Use the session's private network connection. A copy of [session-details.example.md](session-details.example.md) can hold the links. Keep credentials in the secure channel your interviewer provides.
-
 ## Investigate
 
-Open **Checkout / incident investigation** in Grafana. Select a time range that includes the customer symptom and note the times of your observations. Use **Explore** for Prometheus metrics and Loki logs. The [query examples](queries.md) show the labels and commands common to all exercises.
+Open **Checkout / incident investigation** in Grafana and select a time range that includes the reported failures. Use **Explore** for Prometheus and Loki. [Common queries and kubectl commands](queries.md)
 
-In the live Gitea repository, inspect the commits on `main` and the manifests in `deploy/`. For a durable change, sign in to Gitea with your session login, edit the file in the browser, and commit to `main`. Note the commit SHA, then re-run the Argo Application command above until it shows that revision. Verify the customer path and any behavior your change was intended to preserve.
+Review the change history on `main` in the Storefront Gitea repository. Compare what changed under `deploy/` with the live workload, customer responses, and the timing of the failures.
 
-Discuss temporary changes with the interviewer. If you run out of time, summarize the evidence, your current hypothesis, and the next test or mitigation you would run.
+## Mitigate and validate
+
+Tell the incident lead what you propose to change, its expected impact, and how you would roll it back. Coordinate any temporary live changes with the incident lead. For a durable change, use Gitea’s web editor and commit the agreed change to `main`. Record the commit SHA, confirm Argo CD reconciles it, and verify the customer path and any constraints from the incident handoff.
+
+In your next update, cover current impact, what the evidence supports, what you changed or recommend changing, and what you’ll check next.

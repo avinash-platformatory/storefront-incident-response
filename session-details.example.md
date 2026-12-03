@@ -1,14 +1,14 @@
-# Session details
+# Storefront access
 
-Fill this in with the information supplied privately by the interviewer.
+Use the links and kubeconfig from your on-call handoff.
 
-| Item | Session value |
+| Item | Value |
 |---|---|
-| Assigned brief | |
+| Incident handoff | |
 | Checkout URL | |
 | Grafana URL | |
 | Prometheus URL | |
-| Live Gitea repository URL | |
-| Local path to candidate kubeconfig | |
+| Storefront Git repository URL | |
+| Local path to kubeconfig | |
 
-Use the secure delivery channel for the Git login and kubeconfig.
+Keep credentials in the secure channel used to deliver them.
